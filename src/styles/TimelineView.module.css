@@ -1,0 +1,164 @@
+.timelineView {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Horizontal scrollable canvas ───────────────────────── */
+.canvas {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: auto;
+  position: relative;
+  cursor: default;
+  /* subtle scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.canvas::-webkit-scrollbar {
+  height: 8px;
+}
+.canvas::-webkit-scrollbar-track { background: transparent; }
+.canvas::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+.canvas::-webkit-scrollbar-corner { background: transparent; }
+
+/* ── Inner virtual canvas (all lanes rendered here) ────────── */
+.innerCanvas {
+  position: relative;
+  /* width set dynamically via inline style */
+}
+
+/* ── Lane label column (left sticky sidebar) ────────────────── */
+.laneLabels {
+  position: sticky;
+  left: 0;
+  z-index: 20;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+  overflow: hidden;
+  /* total height set dynamically via inline style */
+}
+
+.laneLabelsHeader {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+  /* height set via inline style to match LANE_UNIT */
+}
+
+.laneLabelRow {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: calc(var(--sidebar-width) - 1px);
+  gap: 4px;
+  box-sizing: border-box;
+}
+
+.laneNum {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.laneLabelRow.alt {
+  background: var(--bg-lane-alt);
+}
+
+/* ── Ruler row ─────────────────────────────────────────────── */
+.rulerContainer {
+  display: flex;
+  flex-direction: row;
+  border-bottom: 2px solid var(--border);
+  background: var(--bg-secondary);
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  /* height set via inline style — same as LANE_UNIT to align with first lane row */
+}
+
+.rulerLabelColumn {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  /* height set via inline style */
+}
+
+.rulerScroll {
+  flex: 1;
+  overflow: hidden;
+  /* height set via inline style */
+  position: relative;
+}
+
+/* ── Lanes container ───────────────────────────────────────── */
+.lanesWrapper {
+  position: relative;
+  /* height set dynamically via inline style */
+  /* lanes start below a spacer div (not via margin-top) */
+}
+
+/* ── Add lane row ────────────────────────────────────────────── */
+.addLaneRow {
+  height: 48px; /* var(--lane-height) 44px + var(--lane-gap) 4px */
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-secondary);
+  box-sizing: border-box;
+}
+
+.addLaneBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+  width: 100%;
+  justify-content: center;
+}
+
+.addLaneBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-subtle);
+}
+
+/* ── Empty state ────────────────────────────────────────────── */
+.empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.empty svg { opacity: 0.3; }
+.empty p { font-size: 15px; }
+.empty span { font-size: 12px; }

@@ -1,0 +1,5 @@
+my_proj/
+.claude/
+PLAN.md
+dist/
+node_modules/

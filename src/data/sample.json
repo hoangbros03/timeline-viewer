@@ -1,0 +1,22 @@
+{
+  "lanes": [
+    { "id": "lane-1", "label": "HTTP",        "order": 0 },
+    { "id": "lane-2", "label": "LLM",         "order": 1 },
+    { "id": "lane-3", "label": "Database",   "order": 2 },
+    { "id": "lane-4", "label": "Response",   "order": 3 }
+  ],
+  "spans": [
+    { "id": "s1",  "label": "User Request",           "startMs": 0,    "endMs": 3200,  "color": "#678fff", "category": "http",     "laneId": "lane-1", "metadata": { "method": "POST", "path": "/api/chat" } },
+    { "id": "s2",  "label": "Auth Middleware",         "startMs": 10,   "endMs": 210,   "color": "#facc15", "category": "auth",     "laneId": "lane-1", "parentId": "s1", "metadata": { "tokenValid": true } },
+    { "id": "s3",  "label": "LLM Call",               "startMs": 220,  "endMs": 2100,  "color": "#a78bfa", "category": "llm",     "laneId": "lane-2", "parentId": "s1", "metadata": { "model": "gpt-4o", "tokens": 1840 } },
+    { "id": "s4",  "label": "Prompt Rendering",       "startMs": 225,  "endMs": 390,   "color": "#f472b6", "category": "render",  "laneId": "lane-2", "parentId": "s3", "metadata": { "template": "chat.j2" } },
+    { "id": "s5",  "label": "Tokenisation",            "startMs": 395,  "endMs": 510,   "color": "#c084fc", "category": "llm",     "laneId": "lane-2", "parentId": "s3" },
+    { "id": "s6",  "label": "Model Inference",        "startMs": 515,  "endMs": 2080,  "color": "#a78bfa", "category": "llm",     "laneId": "lane-2", "parentId": "s3" },
+    { "id": "s7",  "label": "DB Query — Fetch Context", "startMs": 420, "endMs": 880,  "color": "#fb923c", "category": "db",      "laneId": "lane-3", "parentId": "s3", "metadata": { "rowsReturned": 48 } },
+    { "id": "s8",  "label": "Vector Search",           "startMs": 425, "endMs": 760,  "color": "#fb923c", "category": "db",      "laneId": "lane-3", "parentId": "s7" },
+    { "id": "s9",  "label": "Cache Lookup",            "startMs": 765, "endMs": 872,  "color": "#86efac", "category": "cache",   "laneId": "lane-3", "parentId": "s7" },
+    { "id": "s10", "label": "Response Assembly",       "startMs": 2090, "endMs": 2280, "color": "#34d399", "category": "backend", "laneId": "lane-4", "parentId": "s1" },
+    { "id": "s11", "label": "JSON Serialise",         "startMs": 2095, "endMs": 2160, "color": "#34d399", "category": "backend", "laneId": "lane-4", "parentId": "s10" },
+    { "id": "s12", "label": "HTTP Response",           "startMs": 2285, "endMs": 3180, "color": "#678fff", "category": "http",    "laneId": "lane-1", "parentId": "s1", "metadata": { "statusCode": 200 } }
+  ]
+}

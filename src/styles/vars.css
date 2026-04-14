@@ -1,0 +1,67 @@
+:root {
+  /* ── Colors ─────────────────────────────────────────────────────────── */
+  --bg-primary:      #0f1117;
+  --bg-secondary:    #171b26;
+  --bg-tertiary:    #1e2333;
+  --bg-lane-alt:    #161b26;
+  --bg-lane-hover:  #1f2537;
+  --bg-modal:       #1a1f2e;
+  --bg-input:       #111520;
+
+  --text-primary:   #e8eaf0;
+  --text-secondary: #8891a8;
+  --text-muted:    #555f7a;
+
+  --accent:         #678fff;
+  --accent-hover:   #8aa8ff;
+  --accent-subtle:  rgba(103, 143, 255, 0.12);
+
+  --border:         #2a3048;
+  --border-light:   #222840;
+
+  --danger:         #f87171;
+  --danger-hover:   #fca5a5;
+  --success:        #34d399;
+
+  /* ── Spacing ─────────────────────────────────────────────────────────── */
+  --lane-height:    44px;
+  --lane-gap:       4px;
+  --header-height:  48px;
+  --sidebar-width:  180px;
+
+  /* ── Radii ───────────────────────────────────────────────────────────── */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg: 12px;
+
+  /* ── Shadows ─────────────────────────────────────────────────────────── */
+  --shadow-span:   0 1px 4px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,0,0,0.2);
+  --shadow-modal:  0 24px 64px rgba(0,0,0,0.7);
+  --shadow-tooltip: 0 4px 16px rgba(0,0,0,0.5);
+
+  /* ── Transitions ──────────────────────────────────────────────────────── */
+  --t-fast:   80ms ease;
+  --t-normal: 160ms ease;
+  --t-slow:   280ms ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Geist', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
