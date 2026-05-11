@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo } from 'react';
 import { TimelineSpan, ZoomState, Lane, SAMPLE_LANES, SAMPLE_SPANS } from '../schema';
+import { adaptJson, detectOtelFormat } from '../utils/otelAdapter';
 import { buildLanes } from '../utils/time';
 
 let _spanCounter = 1000;
@@ -135,25 +136,37 @@ export function useTimelineState() {
 
   const importSpans = useCallback((json: string) => {
     try {
-      const data = JSON.parse(json);
+      const result = adaptJson(json);
 
-      // Support both flat array and { lanes, spans } format
+      if (result.format === 'otlp') {
+        setLanes(result.lanes);
+        setSpans(result.spans);
+        return result;
+      }
+
+      // Native / custom format
+      const data = JSON.parse(json);
+      let importedLanes: Lane[] = [];
+      let importedSpans: TimelineSpan[] = [];
+
       if (Array.isArray(data)) {
         const arr: TimelineSpan[] = data;
         if (!arr.length) throw new Error('No spans found in JSON');
-        // Extract unique lanes from spans, build lane list
         const laneIds = [...new Set(arr.map((s) => s.laneId))];
-        const importedLanes: Lane[] = laneIds.map((id, i) => ({
+        importedLanes = laneIds.map((id, i) => ({
           id,
           label: id.replace(/^lane-/, 'Lane '),
           order: i,
         }));
-        setLanes(importedLanes);
-        setSpans(arr);
+        importedSpans = arr;
       } else {
-        if (data.lanes) setLanes(data.lanes);
-        if (data.spans) setSpans(data.spans);
+        if (data.lanes) importedLanes = data.lanes;
+        if (data.spans) importedSpans = data.spans;
       }
+
+      setLanes(importedLanes);
+      setSpans(importedSpans);
+      return { format: 'native' as const, lanes: importedLanes, spans: importedSpans };
     } catch (err) {
       throw new Error(`Invalid JSON: ${err instanceof Error ? err.message : String(err)}`);
     }
@@ -201,6 +214,7 @@ export function useTimelineState() {
     setSpans(SAMPLE_SPANS);
     setLanes(SAMPLE_LANES);
     setZoom({ pixelsPerMs: 0.5, scrollLeftMs: 0 });
+    setToasts([]); // clear any pending toasts
   }, []);
 
   return {

@@ -217,13 +217,17 @@ export default function App() {
   // ── Import ─────────────────────────────────────────────────────────
   const handleImport = useCallback((json: string) => {
     try {
-      importSpans(json);
+      const result = importSpans(json) as { format: string; spans: { length: number }; warning?: string } | undefined;
       setImportError(null);
+      const count = result?.spans?.length ?? 0;
+      const formatLabel = result?.format === 'otlp' ? 'OpenTelemetry trace' : 'Timeline JSON';
+      const warning = result?.warning ? `  ·  ${result.warning}` : '';
+      showToast(`Imported ${count} spans from ${formatLabel}${warning}`, 'success');
     } catch (e) {
       setImportError(e instanceof Error ? e.message : String(e));
       setTimeout(() => setImportError(null), 4000);
     }
-  }, [importSpans]);
+  }, [importSpans, showToast]);
 
   // ── Zoom level display ───────────────────────────────────────────────
   const zoomLevel = useMemo(() => {

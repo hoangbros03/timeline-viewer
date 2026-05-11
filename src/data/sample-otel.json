@@ -1,0 +1,226 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": "api-gateway" },
+          { "key": "service.version", "value": "2.4.1" },
+          { "key": "deployment.environment", "value": "production" }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "genai-instrumentation", "version": "1.2.0" },
+          "spans": [
+            {
+              "traceId": "abc123def456",
+              "spanId": "span-001",
+              "name": "POST /api/chat",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000003500000000",
+              "parentSpanId": "0000000000000000",
+              "attributes": [
+                { "key": "http.method", "value": "POST" },
+                { "key": "http.url", "value": "/api/chat" },
+                { "key": "http.status_code", "value": 200 }
+              ],
+              "status": { "code": 1 }
+            },
+            {
+              "traceId": "abc123def456",
+              "spanId": "span-002",
+              "name": "Auth Middleware",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000010000000",
+              "endTimeUnixNano": "1700000000120000000",
+              "parentSpanId": "span-001",
+              "attributes": [
+                { "key": "auth.token_valid", "value": true },
+                { "key": "auth.user_id", "value": "usr_8f3k29" }
+              ],
+              "status": { "code": 1 }
+            },
+            {
+              "traceId": "abc123def456",
+              "spanId": "span-003",
+              "name": "openai.chat.completions",
+              "kind": 3,
+              "startTimeUnixNano": "1700000000200000000",
+              "endTimeUnixNano": "1700000003200000000",
+              "parentSpanId": "span-001",
+              "attributes": [
+                { "key": "gen_ai.system", "value": "openai" },
+                { "key": "gen_ai.request.model", "value": "gpt-4o" },
+                { "key": "gen_ai.usage.prompt_tokens", "value": 1240 },
+                { "key": "gen_ai.usage.completion_tokens", "value": 600 },
+                { "key": "gen_ai.response.id", "value": "chatcmpl-abc123" }
+              ],
+              "status": { "code": 1 }
+            },
+            {
+              "traceId": "abc123def456",
+              "spanId": "span-004",
+              "name": "Render Prompt Template",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000205000000",
+              "endTimeUnixNano": "1700000000380000000",
+              "parentSpanId": "span-003",
+              "attributes": [
+                { "key": "template.name", "value": "chat.j2" },
+                { "key": "template.variables", "value": 8 }
+              ],
+              "status": { "code": 1 }
+            },
+            {
+              "traceId": "abc123def456",
+              "spanId": "span-005",
+              "name": "Tokenise Input",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000385000000",
+              "endTimeUnixNano": "1700000000510000000",
+              "parentSpanId": "span-003",
+              "attributes": [
+                { "key": "tokenizer.model", "value": "cl100k_base" },
+                { "key": "tokenizer.count", "value": 1240 }
+              ],
+              "status": { "code": 1 }
+            },
+            {
+              "traceId": "abc123def456",
+              "spanId": "span-006",
+              "name": "Model Inference",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000515000000",
+              "endTimeUnixNano": "1700000003180000000",
+              "parentSpanId": "span-003",
+              "attributes": [
+                { "key": "inference.engine", "value": "openai" },
+                { "key": "inference.latency_ms", "value": 2665 }
+              ],
+              "status": { "code": 1 }
+            },
+            {
+              "traceId": "abc123def456",
+              "spanId": "span-007",
+              "name": "HTTP Response",
+              "kind": 4,
+              "startTimeUnixNano": "1700000003300000000",
+              "endTimeUnixNano": "1700000003480000000",
+              "parentSpanId": "span-001",
+              "attributes": [
+                { "key": "http.status_code", "value": 200 },
+                { "key": "http.response_size", "value": 4821 }
+              ],
+              "status": { "code": 1 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": "postgres-db" }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "pg-instrumentation", "version": "0.11.0" },
+          "spans": [
+            {
+              "traceId": "abc123def456",
+              "spanId": "span-010",
+              "name": "SELECT context_docs",
+              "kind": 2,
+              "startTimeUnixNano": "1700000000420000000",
+              "endTimeUnixNano": "1700000000880000000",
+              "parentSpanId": "span-003",
+              "attributes": [
+                { "key": "db.system", "value": "postgresql" },
+                { "key": "db.name", "value": "app_prod" },
+                { "key": "db.statement", "value": "SELECT * FROM context_docs WHERE user_id = $1 ORDER BY updated_at DESC LIMIT 50" },
+                { "key": "db.sql_table", "value": "context_docs" },
+                { "key": "db.rows_affected", "value": 48 }
+              ],
+              "status": { "code": 1 }
+            },
+            {
+              "traceId": "abc123def456",
+              "spanId": "span-011",
+              "name": "pg_vector_search",
+              "kind": 2,
+              "startTimeUnixNano": "1700000000425000000",
+              "endTimeUnixNano": "1700000000760000000",
+              "parentSpanId": "span-010",
+              "attributes": [
+                { "key": "db.system", "value": "postgresql" },
+                { "key": "db.name", "value": "vectors_prod" },
+                { "key": "db.statement", "value": "SELECT id, embedding <=> $1 AS distance FROM documents ORDER BY embedding <=> $1 LIMIT 20" },
+                { "key": "db.rows_affected", "value": 20 }
+              ],
+              "status": { "code": 1 }
+            },
+            {
+              "traceId": "abc123def456",
+              "spanId": "span-012",
+              "name": "Cache Lookup",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000765000000",
+              "endTimeUnixNano": "1700000000872000000",
+              "parentSpanId": "span-010",
+              "attributes": [
+                { "key": "db.system", "value": "redis" },
+                { "key": "db.redis.key", "value": "user:usr_8f3k29:context" },
+                { "key": "db.redis.hit", "value": true }
+              ],
+              "status": { "code": 1 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": "response-assembly" }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "backend-instrumentation", "version": "0.8.0" },
+          "spans": [
+            {
+              "traceId": "abc123def456",
+              "spanId": "span-020",
+              "name": "Assemble Response",
+              "kind": 1,
+              "startTimeUnixNano": "1700000003200000000",
+              "endTimeUnixNano": "1700000003280000000",
+              "parentSpanId": "span-001",
+              "attributes": [
+                { "key": "response.tokens_total", "value": 1840 },
+                { "key": "response.latency_ms", "value": 80 }
+              ],
+              "status": { "code": 1 }
+            },
+            {
+              "traceId": "abc123def456",
+              "spanId": "span-021",
+              "name": "JSON Serialise",
+              "kind": 1,
+              "startTimeUnixNano": "1700000003205000000",
+              "endTimeUnixNano": "1700000003218000000",
+              "parentSpanId": "span-020",
+              "attributes": [
+                { "key": "serialise.size_bytes", "value": 4821 },
+                { "key": "serialise.time_ms", "value": 13 }
+              ],
+              "status": { "code": 1 }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
